@@ -1,0 +1,356 @@
+* { box-sizing: border-box; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+html, body{
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background-image: url("immagini/blu.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* logo fix dispositivi */
+.logo-title{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100vw;
+  padding: 0 12px;
+  overflow: hidden; /* blocca uscite */
+}
+
+/* logo */
+.logo-title img{
+  height: 56px;
+  width: auto;
+  max-width: 30vw;  /* non sfora */
+  object-fit: contain;
+  flex-shrink: 0;   /* il logo non si schiaccia */
+}
+
+/* testo */
+.logo-title span{
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* sicurezza */
+}
+
+/* fix dispositivi schermi piccoli */
+@media (max-width: 480px){
+  .logo-title{
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .logo-title img{
+    height: 34px;
+    max-width: 26vw;
+  }
+
+  .logo-title span{
+    font-size: 1.3rem; /* riduzione */
+  }
+}
+
+/* ultra-small casi estremi */
+@media (max-width: 360px){
+  .logo-title img{
+    height: 30px;
+    max-width: 24vw;
+  }
+
+  .logo-title span{
+    font-size: 1.15rem;
+  }
+}
+
+.image-box{
+  width: calc(100% - 24px);
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 25px 30px;
+  background-image: url("immagini/grano.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 16px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* overlay soffuso */
+.image-box::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.15); /* più alto = più soffuso */
+  border-radius: 16px;
+}
+
+/* porta il testo sopra */
+.image-box > *{
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+.text-box p{
+  position: relative;
+  z-index: 1;
+  color: white;
+  font-size: 1.15rem;
+  margin: 0;
+  text-align: left;
+}
+
+/* style download link */
+.text-box a{
+  color: yellow;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.text-box a:hover{
+  color: white;
+}
+
+.intro h2{
+  color: white;
+  font-weight: 700;
+}
+
+.intro h3{
+  color: white;
+  font-weight: 700;
+}
+
+.intro p{
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: white;
+}
+
+/* box download */
+#download{
+  display: flex;
+  justify-content: center;
+}
+
+/* card */
+.download-card{
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.92) !important;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+  border: 1px solid rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* disattivo overlay/immagine se erano presenti */
+.download-card::before{
+  content: none !important;
+}
+.download-card{
+  background-image: none !important;
+}
+
+/* testo card download */
+.download-card .card-body{
+  color: #222 !important;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+/* titolo */
+.download-card h3{
+  color: #222 !important;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  margin-bottom: 10px;
+}
+
+/* sottotitolo */
+.download-card .fw-semibold{
+  color: #333 !important;
+  font-size: clamp(1.05rem, 3vw, 1.15rem);
+  margin-bottom: 6px;
+}
+
+/* testo secondario */
+.download-card .text-muted{
+  color: #666 !important;
+  font-size: 0.95rem;
+}
+
+.download-card .text-muted{
+  color: #666 !important;
+  font-size: 1rem;
+}
+
+/* visualizza e download */
+.download-action .btn{
+  min-width: 140px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* contenitore bottoni */
+.download-action .d-flex{
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: nowrap;  
+  width: 100%;
+  overflow: hidden;
+}
+
+/* stile bottoni */
+.download-action .btn{
+  background: #1e5bd8;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 12px 26px;
+  border-radius: 12px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  max-width: 100%;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  transition: background-color 0.25s ease,
+              box-shadow 0.25s ease,
+              transform 0.2s ease;
+}
+
+/* hover (solo desktop) */
+@media (hover: hover){
+  .download-action .btn:hover{
+    background: #1747aa;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+    color: #fff;
+  }
+}
+
+/* focus/accessibilità */
+.download-action .btn:focus{
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(30,91,216,0.35);
+}
+
+/* mobile */
+@media (max-width: 480px){
+  .download-action .d-flex{
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .download-action .btn{
+    width: 100%;
+    max-width: 240px;
+    text-align: center;
+  }
+}
+
+/* per adattare la pagina ai diversi dispositivi */
+@media (max-width: 768px){
+  /* fix mobile per background fixed */
+  html, body{ background-attachment: scroll; }
+
+  /* titolo + logo: riduzione proporzioni */
+  .logo-title{
+    gap: 10px;
+    padding: 0 12px;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  .logo-title img{
+    height: 48px;
+    max-width: 30vw;
+    object-fit: contain;
+  }
+
+  .logo-title span{
+    font-size: 2rem;
+    white-space: nowrap;
+  }
+
+  .image-box{
+    padding: 18px;
+    width: calc(100% - 24px);
+  }
+}
+
+@media (max-width: 480px){
+  /* titolo + logo fix */
+  .logo-title{
+    gap: 8px;
+    padding: 0 12px;
+    justify-content: center;
+    max-width: 100%;
+    overflow: hidden; /* rete di sicurezza se qualcosa sfora */
+  }
+
+  .logo-title img{
+    height: 36px;
+    max-width: 28vw;
+    object-fit: contain;
+    flex: 0 0 auto;
+  }
+
+  .logo-title span{
+    font-size: 1.45rem;
+    white-space: nowrap;
+  }
+
+  /* box principale */
+  .image-box{
+    padding: 14px;
+    margin: 18px auto;
+    width: calc(100% - 24px);
+  }
+
+  .text-box p{
+    font-size: 1rem;
+  }
+
+  /* download card */
+  .download-card{
+    width: 95%;
+  }
+
+  download-action .btn{
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    flex: 1 1 0;          
+    max-width: 50%;       
+    white-space: nowrap; 
+  }
+  
+  .download-action .d-flex{
+    flex-wrap: nowrap !important;
+  }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barilla - report di sostenibilità</title>
+
+  <link href="style.css" rel="stylesheet" type="text/css" />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kXILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBuZjZqJLb"
+    crossorigin="anonymous"
+  />
+</head>
+
+<body>
+
+  <h1 class="logo-title">
+    <img src="immagini/barilla.png" alt="Barilla">
+    <span>REPORT DI SOSTENIBILITA'</span>
+  </h1>
+
+  <div class="image-box text-box">
+    <p>Consultazione e <a href="#download">download</a> dei report di sostenibilità</p>
+  </div>
+
+  <!-- Sezione intro (puoi tenerla/espanderla) -->
+  <section class="intro container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="image-box">
+          <h2 class="mb-3">Barilla</h2>
+
+          <p>
+            Barilla è una delle principali imprese italiane del settore agroalimentare e opera lungo l’intera filiera produttiva, con particolare attenzione all’approvvigionamento delle materie prime agricole e alla collaborazione con i produttori del settore primario.
+          </p>
+
+          <hr>
+
+          <h3>I report di sostenibilità</h3>
+          <p>
+            Il Report di Sostenibilità di Barilla è lo strumento attraverso cui l’azienda condivide in modo trasparente il proprio percorso verso un presente e un futuro migliore. Il documento illustra i risultati raggiunti e gli obiettivi futuri, in linea con l’Agenda 2030 e gli Obiettivi di Sviluppo Sostenibile delle Nazioni Unite. Attraverso questo report, Barilla racconta il proprio impegno per la qualità dei prodotti, la tutela dell’ambiente, il benessere delle persone e lo sviluppo responsabile dell’intera filiera agroalimentare.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- download dei report -->
+  <section id="download" class="container my-5">
+    <div class="card download-card shadow-sm mx-auto">
+      <div class="card-body text-center">
+
+        <h3 class="mb-3">Download dei report</h3>
+
+        <p class="mb-1 fw-semibold">Report di Sostenibilità 2024</p>
+        <p class="text-muted mb-4">Formato PDF • Barilla</p>
+
+        <div class="download-action text-center mt-4">
+
+          <!-- contenitore bottoni -->
+          <div class="d-flex justify-content-center gap-3 mb-3">
+
+            <!-- bottone visualizza report -->
+            <a class="btn btn-primary"
+               href="https://drive.google.com/file/d/1bsu3gcfm-JT_-tHpZoYQCqSWhYMgZDpK/view?usp=sharing"
+               target="_blank">
+              Visualizza
+            </a>
+
+            <!-- bottone download -->
+            <button class="btn btn-primary download-btn"
+              data-report-name="Report di Sostenibilità 2024"
+              data-report-url="https://drive.usercontent.google.com/download?id=1bsu3gcfm-JT_-tHpZoYQCqSWhYMgZDpK&export=download&authuser=0&confirm=t&uuid=081bfbc9-18f1-400e-867a-c51a8dd1565e&at=ANTm3czbpoSOUWwx2UiJTKxL0j8I:1767192236639"
+              onclick="startDownload(this)">
+              Download
+            </button>
+
+          </div>
+
+          <!-- BARRA DOWNLOAD -->
+          <div class="download-progress d-none mt-3" style="height: 10px;">
+            <div class="download-progress-bar" style="width:0%; height:100%;"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoForCGlyvwx9Hj0QJcYn3nv7wiPVlz7YWJrWcXK/BmnVDxM+D2scQbITXl"
+    crossorigin="anonymous">
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
